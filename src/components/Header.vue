@@ -25,7 +25,7 @@
             Referrals
           </b-navbar-item>
 
-          <b-navbar-dropdown label="More">
+          <b-navbar-dropdown label="More" collapsible>
             <b-navbar-item tag="router-link" :to="{ name: 'gift-vouchers' }">
               Gift vouchers
             </b-navbar-item>
