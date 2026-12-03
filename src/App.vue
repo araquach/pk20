@@ -1,6 +1,6 @@
 <template>
   <div id="main">
-    <div class="main container">
+    <div class="main container" :class="{ 'main--home': $route.name === 'home' }">
       <div v-if="!isLinkTree">
         <Header/>
       </div>

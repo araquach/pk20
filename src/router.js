@@ -52,6 +52,7 @@ import Rebrand from "./views/Rebrand.vue";
 import Oct26 from "./views/offers/oct26/Oct26.vue";
 import Lapsed from "./views/offers/lapsed/Lapsed.vue";
 import GiftVouchers from "./views/GiftVouchers.vue";
+import DecemberInfo from "./views/DecemberInfo.vue";
 
 Vue.use(Router)
 
@@ -325,6 +326,11 @@ const router = new Router({
             path: '/gift-vouchers',
             name: 'gift-vouchers',
             component: GiftVouchers,
+        },
+        {
+            path: '/december',
+            name: 'december-info',
+            component: DecemberInfo,
         },
         {
             path: '/:notFound(.*)', redirect: '/'
