@@ -167,17 +167,20 @@ p {
 }
 
 #home .home-opening {
-  min-height: max(680px, calc(100vh - 160px));
+  position: relative;
+  box-sizing: border-box;
+  min-height: max(760px, calc(100vh - 160px));
   display: grid;
   grid-template-columns: minmax(0, 64%) minmax(0, 36%);
-  grid-template-rows: 1fr auto auto 1fr;
+  grid-template-rows: auto auto;
+  align-content: start;
   column-gap: 0;
-  padding-right: 26px;
+  padding: 96px 26px 240px 0;
 }
 
 #home .home-intro {
   grid-column: 2;
-  grid-row: 2;
+  grid-row: 1;
   max-width: 360px;
   padding: 0 12px 22px;
   color: #2f2721;
@@ -194,7 +197,7 @@ p {
 
 #home .home-opening .home-actions {
   grid-column: 2;
-  grid-row: 3;
+  grid-row: 2;
   justify-self: start;
   width: 100%;
   z-index: 1;
@@ -203,8 +206,10 @@ p {
 #home .home-portrait { display: none; }
 
 #home .home-reviews {
-  grid-column: 2;
-  grid-row: 4;
+  position: absolute;
+  right: 26px;
+  bottom: 0;
+  width: calc(36% - 10px);
   padding: 20px 12px 24px;
   color: #2f2721;
   background: transparent;
