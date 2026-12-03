@@ -51,6 +51,7 @@ import BeckyBlowdryLink from "./components/offers/BeckyBlowdryLink.vue";
 import Rebrand from "./views/Rebrand.vue";
 import Oct26 from "./views/offers/oct26/Oct26.vue";
 import Lapsed from "./views/offers/lapsed/Lapsed.vue";
+import GiftVouchers from "./views/GiftVouchers.vue";
 
 Vue.use(Router)
 
@@ -269,7 +270,7 @@ const router = new Router({
         {
             path: "/gift-voucher",
             name: "gift-voucher",
-            beforeEnter() {location.href = 'https://gift-cards.phorest.com/salons/paulkemp'}
+            beforeEnter() {location.href = 'https://www.phorest.com/salon/paulkemp/buy/voucher'}
         },
 
         ...calcRoutes,
@@ -319,6 +320,11 @@ const router = new Router({
             path: '/rebrand',
             name: 'rebrand',
             component: Rebrand
+        },
+        {
+            path: '/gift-vouchers',
+            name: 'gift-vouchers',
+            component: GiftVouchers,
         },
         {
             path: '/:notFound(.*)', redirect: '/'
