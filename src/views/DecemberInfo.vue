@@ -22,7 +22,7 @@
       <section>
         <h2>Cancellations and changes</h2>
         <p>December appointments go fast. If you need to cancel or move yours, please let us know at least 48 hours before so someone else can have the space.</p>
-        <p>Inside 48 hours, the full cost of your appointment may be charged to the card we hold. Cancel before then and any deposit you've paid is kept as credit, ready to use at Sloane or either of our sister salons.</p>
+        <p>Cancel or move your appointment within 48 hours and a minimum of 50% of the appointment price will be charged. If you don't attend, the full appointment price will be charged. Cancel with at least 48 hours' notice and any deposit you've paid is kept as credit, ready to use at Sloane or either of our sister salons.</p>
         <p>The full details are in our salon policies <router-link :to="{ name: 'policies' }">here</router-link>.</p>
       </section>
 
