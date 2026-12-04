@@ -59,14 +59,22 @@ hr {
 @media (max-width: 768px) {
   #main .main--home header.hero { margin-right: 0; }
   #main .main--home #home .home-news,
-  #main .main--home footer .social { margin-left: 0; margin-right: 0; }
-  #main .main--home .navbar-brand > .navbar-item { margin-left: -10px; }
+  #main .main footer .social { margin-left: 0; margin-right: 0; }
+  #main .mobile-site-header .navbar-brand > .navbar-item { margin-left: -10px; }
 }
 
 .hero {
   @include until($tablet) {
     margin-right: -.75rem;
   }
+}
+
+.mobile-site-actions { display: none; }
+
+@media (max-width: 768px) {
+  .mobile-site-header { position: sticky; top: 0; z-index: 50; }
+  .mobile-site-header header.hero { margin-right: 0; }
+  .mobile-site-actions { display: block; }
 }
 
 p {
@@ -231,6 +239,7 @@ p {
   }
   #home .home-intro { display: none; }
   #home .home-opening .home-actions {
+    display: none;
     width: 100%;
     flex: 0 0 auto;
     order: 1;

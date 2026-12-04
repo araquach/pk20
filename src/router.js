@@ -32,6 +32,7 @@ import Bookings from "./views/Bookings"
 import Corona from "./views/Corona"
 import Reopening from "./views/Reopening"
 import calcRoutes from "araquach-price-calc/router/calcRoutes"
+import PricesIntro from "./views/PricesIntro"
 import Quote from "./views/quote/Quote"
 import LinkTree from "./views/LinkTree"
 import TopSpender from "./views/TopSpender"
@@ -274,7 +275,7 @@ const router = new Router({
             beforeEnter() {location.href = 'https://www.phorest.com/salon/paulkemp/buy/voucher'}
         },
 
-        ...calcRoutes,
+        ...calcRoutes.map(route => route.name === 'prices' ? { ...route, component: PricesIntro } : route),
 
         {
             path: '/quote/:link',

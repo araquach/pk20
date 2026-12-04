@@ -1,6 +1,6 @@
 <template>
-  <nav class="home-actions" :class="'home-actions--' + salon" aria-label="Salon services">
-    <router-link v-for="action in actions" :key="action.route" :to="{ name: action.route }" class="home-action">
+  <nav class="home-actions" :class="['home-actions--' + salon, { 'home-actions--icon-only': iconOnly, 'home-actions--header-mobile': headerMobile }]" aria-label="Salon services">
+    <router-link v-for="action in actions" :key="action.route" :to="{ name: action.route }" :aria-label="action.label" class="home-action">
       <span class="home-action__icon" :style="{ '--icon': 'url(/dist/img/home-actions/' + action.icon + '.svg)' }" aria-hidden="true"></span>
       <span class="home-action__copy">
         <span class="home-action__label">{{ action.label }}</span>
@@ -21,7 +21,9 @@ const actions = [
 export default {
   name: 'HomeActions',
   props: {
-    salon: { type: String, required: true, validator: value => ['sloane', 'jakata', 'base'].includes(value) }
+    salon: { type: String, required: true, validator: value => ['sloane', 'jakata', 'base'].includes(value) },
+    iconOnly: Boolean,
+    headerMobile: Boolean
   },
   data() { return { actions } }
 }
@@ -122,6 +124,10 @@ export default {
     border-left: 1px solid #cdbda7;
   }
   .home-actions--sloane .home-action__detail, .home-action__arrow { display: none; }
+  .home-actions--sloane.home-actions--header-mobile.home-actions--icon-only .home-action { min-height: 44px; padding: 8px 3px; }
+  .home-actions--sloane.home-actions--header-mobile.home-actions--icon-only .home-action__icon { width: 24px; height: 24px; }
+  .home-actions--sloane.home-actions--header-mobile.home-actions--icon-only .home-action__copy { display: none; }
+  .home-actions--sloane.home-actions--header-mobile.home-actions--icon-only .home-action + .home-action::before { inset-block: 9px; }
   .home-actions--jakata { color: #fff; background: #4c5660; }
   .home-actions--jakata .home-action + .home-action::before { border-color: #85909a; }
   .home-actions--base .home-action { min-height: 73px; }
